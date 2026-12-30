@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teaching – Jaein Lee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #f4f3ee; --text: #1c1c1a; --muted: #6b6b63; --green: #8B0029; --border: #ddddd5; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 17px; line-height: 1.7; }
+
+    nav {
+      position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--border);
+      z-index: 100; padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 64px;
+    }
+    .nav-name { font-weight: 600; font-size: 1rem; color: var(--text); text-decoration: none; }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.95rem; padding-bottom: 2px; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); border-bottom: 2px solid var(--text); }
+
+    .page-header { max-width: 900px; margin: 0 auto; padding: 4rem 5% 2.5rem; }
+    .page-header h1 { font-family: 'EB Garamond', serif; font-size: 2.8rem; font-weight: 700; line-height: 1.1; }
+    .page-header p { color: var(--muted); font-size: 1rem; margin-top: 0.8rem; max-width: 620px; line-height: 1.75; }
+
+    .section-wrap { max-width: 900px; margin: 0 auto; padding: 2.5rem 5%; border-top: 1px solid var(--border); }
+    .section-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem; }
+
+    .institution-block { margin-bottom: 2rem; }
+    .institution-block h3 {
+      font-size: 0.95rem; font-weight: 600; color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+    .institution-block .years { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.8rem; }
+    .course-list { list-style: none; }
+    .course-item {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 0.55rem 0; border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    .course-item:last-child { border-bottom: none; }
+    .course-name { color: var(--text); }
+    .course-meta { color: var(--muted); font-size: 0.83rem; text-align: right; margin-left: 1rem; white-space: nowrap; }
+
+    .seminar-list { list-style: none; }
+    .seminar-item { padding: 0.6rem 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    .seminar-item:last-child { border-bottom: none; }
+    .seminar-item .sem-title { color: var(--text); }
+    .seminar-item .sem-meta { color: var(--muted); font-size: 0.83rem; margin-top: 0.1rem; }
+
+    footer { border-top: 1px solid var(--border); padding: 2rem 5%; text-align: center; color: var(--muted); font-size: 0.82rem; max-width: 900px; margin: 0 auto; }
+
+    /* collapsible course outlines (Nov 2026) */
+    details.course { border: 1px solid var(--border); border-radius: 6px; background: #fff; margin-bottom: 0.6rem; }
+    details.course > summary { list-style: none; cursor: pointer; padding: 0.9rem 1.1rem; display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+    details.course > summary::-webkit-details-marker { display: none; }
+    details.course .ct { font-weight: 500; font-size: 0.95rem; }
+    details.course .cm { display: block; font-size: 0.8rem; color: var(--muted); font-weight: 400; margin-top: 0.15rem; }
+    details.course .chev { color: var(--green); font-size: 1.1rem; transition: transform .2s; }
+    details.course[open] .chev { transform: rotate(45deg); }
+    details.course .cb { padding: 0 1.1rem 1rem; border-top: 1px dashed var(--border); font-size: 0.9rem; line-height: 1.65; }
+    details.course .cb p { margin: 0.8rem 0; }
+    details.course .cb h4 { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); margin: 0.8rem 0 0.3rem; }
+    details.course .cb ul { padding-left: 1.1rem; }
+    .cbadge { display: inline-block; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 7px; margin-left: 6px; border-radius: 3px; background: var(--green); color: #fff; vertical-align: 2px; }
+    .cbadge.soft { background: #e9e7df; color: var(--muted); }
+    .term-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 1.2rem 0 0.5rem; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-name" href="index.html">Jaein Lee</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="research.html">Research</a></li>
+    <li><a href="teaching.html" class="active">Teaching</a></li>
+    <li><a href="https://poryma.github.io/lab/">Lab</a></li>
+    <li><a href="cv.html">CV</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <h1>Teaching</h1>
+  <p>Courses I teach and have taught, with outlines for Korea University courses, and the ideas behind how I teach.</p>
+</div>
+
+<!-- PHILOSOPHY -->
+<div class="section-wrap">
+  <p class="section-label">Teaching Philosophy</p>
+  <p style="font-size:1rem; line-height:1.8; max-width:720px; margin-bottom:1.2rem;">I've taught at an open university, a state research university, a selective liberal arts college, and now Korea University, for more than a decade. The students have changed a lot from place to place. What I try to do with them hasn't.</p>
+  <div style="margin-bottom:1.1rem; max-width:720px;"><p style="font-weight:600; font-size:0.95rem; margin-bottom:0.2rem;">Sociology as a way of seeing</p><p style="font-size:0.93rem; color:var(--muted); line-height:1.75;">I want students to leave able to look at a headline about suicide, housing, or a disaster and ask who is affected, why, and what the evidence actually says. Theory earns its place in my classes when it helps explain something real, so every course connects ideas to a current Korean or global problem.</p></div>
+  <div style="margin-bottom:1.1rem; max-width:720px;"><p style="font-weight:600; font-size:0.95rem; margin-bottom:0.2rem;">Learning by doing, with real data</p><p style="font-size:0.93rem; color:var(--muted); line-height:1.75;">Students learn more from one messy dataset than from ten clean examples. They map regional suicide rates, run regressions on income and mental health, write policy briefs as if they worked in disaster management, and compare Korea's health insurance with the U.S. system using public data. Most of my courses have a computer lab component, whatever the topic.</p></div>
+  <div style="margin-bottom:1.1rem; max-width:720px;"><p style="font-weight:600; font-size:0.95rem; margin-bottom:0.2rem;">Teaching first-time users</p><p style="font-size:0.93rem; color:var(--muted); line-height:1.75;">Some of my favorite students were meeting statistics or software for the first time: student athletes who hadn't taken math in years, students opening SPSS or Stata for the first time. For them I made step-by-step demonstration videos for my YouTube channel and hand-built lab guides in Canva. Some of these videos are public: see the <a href="https://www.youtube.com/playlist?list=PLT_yLoX9iV3z0Dq5wKkNaNpIkCsq6q5jn">Korea University</a>, <a href="https://www.youtube.com/playlist?list=PLT_yLoX9iV3wjOgipyoqv70NP0fW5u2yA">Sociology of Population</a>, and <a href="https://www.youtube.com/playlist?list=PLT_yLoX9iV3yNIEeYGL_NvZF92yjsvWzT">Methods of Social Research</a> playlists. Being a beginner isn't a deficit. It's where everyone starts, and good teaching meets people there.</p></div>
+  <div style="margin-bottom:1.1rem; max-width:720px;"><p style="font-weight:600; font-size:0.95rem; margin-bottom:0.2rem;">A classroom everyone can follow</p><p style="font-size:0.93rem; color:var(--muted); line-height:1.75;">Many of my students learn sociology in their second language. In the U.S. I taught refugees, transfer students, and first-generation students who had never run a statistic. So I give structured, specific feedback, explain hard concepts more than one way, and add glossaries and bilingual support where they help. Students often say this is what gave them confidence with quantitative work.</p></div>
+  <div style="margin-bottom:1.1rem; max-width:720px;"><p style="font-weight:600; font-size:0.95rem; margin-bottom:0.2rem;">Always revising</p><p style="font-size:0.93rem; color:var(--muted); line-height:1.75;">I run a mid-semester survey in every course and change things based on what students tell me. I completed the ACUE certificate in effective teaching practices and keep redesigning courses, most recently into flipped SEMO classes. In Spring 2026 two of my courses received Korea University's Seoktop Teaching Award, which I share with the students who did the work.</p></div>
+</div>
+
+<!-- COURSES TAUGHT -->
+<div class="section-wrap">
+  <p class="section-label">Courses Taught</p>
+  <p style="font-size:0.83rem; color:var(--muted); margin-bottom:1.5rem;">Ratings are on a 5-point scale from official student evaluations. For Korea University the figure is the mean of all evaluation items; elsewhere it is the "Overall rate of the instructor" item.</p>
+
+  <div class="institution-block">
+    <h3>Korea University Sejong Campus</h3>
+    <div class="years">2025 – Present · Public Sociology (undergraduate) and Social Welfare (graduate) · click a course to see its outline</div>
+    <div class="term-label">Upcoming · Spring 2027</div>
+    <details class="course"><summary><span class="ct">Sociology of Health and Medicine (PUBS387), redesigned<span class="cbadge">Redesigned</span><span class="cm">Undergraduate · Public Sociology · English · returning as a flipped SEMO class</span></span><span class="chev">+</span></summary><div class="cb"><p>The award-winning Spring 2026 course returns as a flipped class: concepts are learned online before class, and class time becomes a weekly workshop on Korean health data and cases.</p><h4>Course flow</h4><ul><li>Social determinants and health inequality</li><li>Health systems: Korea's national health insurance and the U.S. compared</li><li>Life course, gender, migration, and COVID-19</li></ul><h4>Signature activities</h4><ul><li>Case workshops, e.g., counts vs. rates and age standardization</li><li>A weekly English–Korean glossary for difficult concepts</li></ul></div></details>
+    <div class="term-label">Fall 2026</div>
+    <details class="course"><summary><span class="ct">AI and Society (PUBS279)<span class="cbadge">New</span><span class="cm">Undergraduate · Public Sociology · English · new course</span></span><span class="chev">+</span></summary><div class="cb"><p>An introduction to how technology and society shape each other, read through Science and Technology Studies (STS) frameworks such as the social construction of technology, actor-network theory, and the politics of artifacts. The course traces this relationship from print and industrialization to the digital revolution, then examines how AI operates in bias, surveillance, work, health care, criminal justice, media, creativity, and education. It asks how AI produces unequal effects across class, gender, race, and region, and what fair governance of AI would require.</p><h4>Course flow</h4><ul><li>Weeks 1–4: Technology and society in history: print, industrialization, STS frameworks, risk and network society</li><li>Weeks 5–7: What AI is; algorithmic bias; surveillance and privacy</li><li>Week 8: Midterm</li><li>Weeks 9–12: AI and work, health care and criminal justice, social media and democracy, creativity and copyright</li><li>Weeks 13–15: AI and education, the global digital divide and AI governance, AI and the environment</li><li>Week 16: Final exam</li></ul><h4>Signature activities</h4><ul><li>Bias audit workshop: testing AI image generators and text classifiers for gender, racial, and cultural bias</li><li>Algorithmic decision-making simulation with the COMPAS dataset to examine racial disparities in risk scores</li><li>Multilingual AI inequality audit: identical prompts in English, Korean, and a low-resource language to measure gaps in response quality</li><li>'Big Other' self-audit of students' own ad personalization settings, app permissions, and location history</li></ul></div></details>
+    <details class="course"><summary><span class="ct">Seminar on Inequality of Disaster (SOW707)<span class="cm">Graduate seminar (master's and doctoral) · Department of Social Welfare</span></span><span class="chev">+</span></summary><div class="cb"><p>A graduate seminar that treats disasters and crises as social welfare problems. It examines how natural hazards (earthquakes, floods, pandemics) and social crises (war and violence, financial shocks, climate change) distribute risk, loss, and recovery unequally by class, gender, race, and region, and how welfare states, service delivery systems, and public policy shape those outcomes. Cases from South Korea, the United States, and the Global South are compared to ask how research can inform more equitable disaster governance.</p><h4>Course flow</h4><ul><li>Weeks 1–4: Conceptual foundations: what a disaster is, vulnerability and resilience, the development of disaster research, structural explanations</li><li>Weeks 5–7: Financial crisis; hurricanes; floods and environmental justice</li><li>Week 8: Research proposal week</li><li>Weeks 9–12: Earthquakes and tsunamis; pandemics; violence and armed conflict; climate change</li><li>Weeks 13–14: Inequalities in disasters by class, poverty, race, and gender</li><li>Weeks 15–16: Student research presentations; final paper</li></ul><h4>Signature activities</h4><ul><li>Weekly one-page reflection memos on the required readings</li><li>Reading-led discussion: each required reading is assigned to one student, who opens its discussion with a short presentation</li><li>Short research proposal (3-5 pages) on disaster and inequality</li><li>Final research paper (15-20 pages), presented in progress in Week 15</li></ul></div></details>
+    <details class="course"><summary><span class="ct">Korean Society (PUBS415)<span class="cm">Undergraduate · Public Sociology · English · also taught Fall 2025 · Fall 2026 as a flipped SEMO class</span></span><span class="chev">+</span></summary><div class="cb"><p>A sociological study of contemporary South Korea built around the concept of compressed modernity, the unusually condensed pace of Korea's transformation. Each week pairs Korean research with comparative or theoretical work on a current tension (fairness and meritocracy, labor market dualization, housing, the world's lowest fertility, gender and political divides among the young, online life and AI, loneliness, K-culture, disaster, migration, democracy) and asks whether Korea is exceptional or part of a global pattern. In Fall 2026 the course runs as a flipped SEMO Class: concepts are learned online before class, and class time is used for debate and evidence workshops.</p><h4>Course flow</h4><ul><li>Weeks 1–3: Orientation; compressed modernity; meritocracy and fairness (gongjeong)</li><li>Weeks 4–7: Work and platform labor; housing and generational inequality; low fertility; gender and political divides</li><li>Week 8: Midterm</li><li>Weeks 9–12: Digital society; AI; mental health and loneliness; K-culture</li><li>Weeks 13–15: Risk society and disaster; migration and diversity; democracy from the candlelight protests to the 2024 martial law crisis</li><li>Week 16: Final exam</li></ul><h4>Signature activities</h4><ul><li>Housing cost simulation: estimating years-to-purchase for different birth cohorts from public price data</li><li>Accountability timeline: reconstructing the decision chain of the Sewol or Itaewon disaster</li><li>Gender gap data workshop: testing AI-generated rival explanations against evidence</li><li>Weekly half-page reflection abstracts and small-group discussion-board debate</li></ul></div></details>
+    <details class="course"><summary><span class="ct">Startup and Career (GSKS006)<span class="cm">First-year general education · taught in Korean</span></span><span class="chev">+</span></summary><div class="cb"><p>A one-credit required general-education course on career planning for first-year Public Sociology students. Half of the course is an online startup lecture series provided by the university's Entrepreneurship Education Center (entrepreneurship, marketing, financing, accounting); the other half is an instructor-led seminar on how a sociology major connects to careers, the job market for sociology graduates, and alumni career stories.</p><h4>Course flow</h4><ul><li>Weeks 1–2: Instructor seminar: career exploration and goal setting; linking sociology to careers</li><li>Weeks 3–7 and 9–11: Online startup lectures (Entrepreneurship Education Center): entrepreneurship, startup marketing, financing, accounting</li><li>Week 12: Instructor seminar: the labor market and sociology graduates</li><li>Weeks 13–15: Alumni talks: career cases, diverse paths, putting together a career plan</li></ul><h4>Signature activities</h4><ul><li>Alumni career talks (three sessions)</li><li>Drafting a personal career plan from advising and alumni talks and sharing it with peers</li></ul></div></details>
+    <div class="term-label">Spring 2026</div>
+    <details class="course"><summary><span class="ct">Sociology of Health and Medicine (PUBS387)<span class="cbadge">Seoktop Teaching Award</span><span class="cm">Undergraduate · Public Sociology · English · 4.92 / 5 · returning Spring 2027 as a flipped SEMO class</span></span><span class="chev">+</span></summary><div class="cb"><p>Treats health, illness, and health care as social phenomena, focusing on how social class, gender, race and ethnicity, and place shape health inequalities. Students compare health care systems and policies, especially in South Korea and the United States, and use a data-informed sociological lens to connect structures of inequality to health outcomes and to policy options for reducing disparities.</p><h4>Course flow</h4><ul><li>Weeks 1–4: Medical sociology: origins and development; social construction of illness and social determinants of health</li><li>Weeks 5–7: Health inequality and equity; social capital; health insurance systems</li><li>Week 8: Midterm</li><li>Weeks 9–12: Education, lifestyle, and life-course cumulative disadvantage in health</li><li>Weeks 13–15: Gender, race, and health; COVID-19 and health inequality</li><li>Week 16: Final exam</li></ul><h4>Signature activities</h4><ul><li>Computer-lab in-class activities</li><li>Case-based discussion and writing assignments proposing policy alternatives to reduce health disparities</li></ul></div></details>
+    <details class="course"><summary><span class="ct">Sociology of Disaster (PUBS386)<span class="cbadge">Seoktop Teaching Award</span><span class="cm">Undergraduate · Public Sociology · English · 4.93 / 5</span></span><span class="chev">+</span></summary><div class="cb"><p>Examines, from a sociological perspective, how natural disasters (earthquakes, floods, pandemics) and social disasters (war, violence, financial crises, climate change) affect social groups unequally. Disasters are treated as social phenomena that reveal and intensify inequalities already built into social structures and institutions, and students compare cases across countries to think about preparedness, response, recovery, and resilience policy.</p><h4>Course flow</h4><ul><li>Weeks 1–5: The basics of disaster; disaster research in sociology; sociological explanations of disasters</li><li>Weeks 6–7: Financial crisis; hurricanes</li><li>Week 8: Midterm</li><li>Weeks 9–13: Floods; earthquakes and tsunamis; pandemics; violence; climate change</li><li>Weeks 14–15: Inequalities in disasters by social class, race, and gender</li><li>Week 16: Final week</li></ul><h4>Signature activities</h4><ul><li>Computer-lab in-class activities</li><li>Reports and research projects proposing resilience-oriented policy alternatives</li></ul></div></details>
+    <details class="course"><summary><span class="ct">Seminar on Health Inequality (SOW821)<span class="cm">Graduate seminar (master's and doctoral) · Department of Social Welfare · English</span></span><span class="chev">+</span></summary><div class="cb"><p>A research-oriented graduate seminar on how social structures and policy environments shape health and illness, with a focus on the mechanisms that produce and reproduce health inequalities. Students examine how class, gender, race and ethnicity, and place affect health outcomes and access to care, and compare welfare regimes and health care systems (including South Korea and the United States) to turn research findings into policy-relevant interpretations.</p><h4>Course flow</h4><ul><li>Weeks 1–2: Health inequality in social welfare; perspectives on health and health care systems</li><li>Weeks 3–5: Social determinants and structural inequality; social capital and community resources; health equity</li><li>Weeks 6–7: Comparative health and welfare systems; education, SES, and health across the life course</li><li>Week 8: Midterm proposal report</li><li>Weeks 9–13: Health behaviors and interventions; life-course cumulative disadvantage; aging and long-term care; gender; race and migration</li><li>Weeks 14–16: Biomarkers and population health; COVID-19 and social protection; final paper</li></ul><h4>Signature activities</h4><ul><li>Midterm short research proposal report</li><li>Leading seminar discussion and in-class presentation</li><li>Final research paper</li></ul></div></details>
+    <details class="course"><summary><span class="ct">First-Year Seminar<span class="cm">Required first-year seminar · advising and mentoring</span></span><span class="chev">+</span></summary><div class="cb"><p>A required first-year seminar that helps new students adjust to university life, learn how studying at university differs from earlier schooling, understand their major's curriculum, and begin planning their careers. It combines introductions to the major and its career paths with mentoring by current students and alumni, a meeting with the faculty advisor, and university-run sessions on study skills and career design.</p><h4>Course flow</h4><ul><li>Weeks 1–2: Introduction to the major</li><li>Weeks 3–4: Study mentoring by senior students</li><li>Weeks 5–6: Learning at university (Center for Teaching and Learning, online)</li><li>Weeks 7–10: Career paths in the field; career mentoring by students and alumni (portfolios, post-graduation planning)</li><li>Weeks 11–13: Invited expert career talk; advising meetings with the faculty advisor</li><li>Weeks 14–16: KUSEUM and safety training; college life and career design (Career Development Center, online)</li></ul><h4>Signature activities</h4><ul><li>Mentoring sessions with senior students and alumni</li><li>Invited external expert career talk</li><li>Major and career advising meetings with the faculty advisor</li></ul></div></details>
+    <div class="term-label">Fall 2025</div>
+    <details class="course"><summary><span class="ct">Research Methods on Social Welfare (PUBS463)<span class="cm">Undergraduate · English</span></span><span class="chev">+</span></summary><div class="cb"><p>A foundation course in social science research methods, with a focus on sociological research applied to social welfare. Students work through the research process: choosing a topic, building a theoretical framework, research ethics, conceptualization and measurement, sampling, experimental, survey, qualitative, and unobtrusive designs, and basic quantitative analysis, while practicing how to find and read qualitative and quantitative studies.</p><h4>Course flow</h4><ul><li>Weeks 1–4: Research in everyday life; paradigms and theory; ethics and politics of research; research design</li><li>Weeks 5–7: Conceptualization and measurement; sampling; indexes, scales, and typologies</li><li>Week 8: Midterm</li><li>Weeks 9–12: Experiments; survey research; qualitative research; unobtrusive, content-analysis, and evaluation research</li><li>Weeks 13–15: Quantitative data analysis I-II; writing a research report</li><li>Week 16: Final exam</li></ul><h4>Signature activities</h4><ul><li>Weekly quizzes applying that week's methods</li><li>Research proposal with a short literature review and planned analysis methods</li><li>In-class assignments during lecture and lab sessions</li></ul></div></details>
+    <details class="course"><summary><span class="ct">Seminar on Quality of Life<span class="cm">Seminar · English</span></span><span class="chev">+</span></summary><div class="cb"><p>A seminar on quality of life and subjective well-being: how they are conceptualized and measured, and how economic conditions, health, work, family, community, diversity, environment, culture, aging, and crises such as COVID-19 shape them. Early readings cover classic quality-of-life frameworks (e.g., Diener, Veenhoven, Cummins, Costanza).</p><h4>Course flow</h4><ul><li>Weeks 1–3: Introduction; concepts and frameworks of quality of life; measuring life satisfaction and subjective well-being</li><li>Weeks 4–7: Economic and material well-being; physical and mental health; work and work-life balance; family and relationships</li><li>Week 8: Midterm</li><li>Weeks 9–12: Community and social capital; diversity, ethnicity, and gender; environment and housing; culture</li><li>Weeks 13–14: Aging and the life course; COVID-19 and other shocks</li></ul></div></details>
+    <p style="font-size:0.83rem; color:var(--muted); margin-top:0.8rem;">Seoktop Teaching Award (석탑강의상): Korea University's award for the top 5% of courses university-wide. Spring 2026 university-wide undergraduate mean: 4.45.</p>
+  </div>
+
+  <div class="institution-block">
+    <h3>Arkansas State University</h3>
+    <div class="years">2023 – 2025</div>
+    <ul class="course-list">
+      <li class="course-item"><span class="course-name">Introduction to Sociology</span><span class="course-meta">4.7 / 5.0 · In-person</span></li>
+      <li class="course-item"><span class="course-name">Sociology of Disaster</span><span class="course-meta">4.7 / 5.0 · In-person</span></li>
+      <li class="course-item"><span class="course-name">Methods of Social Research</span><span class="course-meta">4.6 / 5.0 · In-person</span></li>
+      <li class="course-item"><span class="course-name">Social Statistics</span><span class="course-meta">4.6 / 5.0 · Online</span></li>
+    </ul>
+  </div>
+
+  <div class="institution-block">
+    <h3>Gettysburg College</h3>
+    <div class="years">2020 – 2022</div>
+    <ul class="course-list">
+      <li class="course-item"><span class="course-name">Data Analysis and Statistics</span><span class="course-meta">4.3 / 5.0 · In-person &amp; Online</span></li>
+      <li class="course-item"><span class="course-name">The Inequity of Crisis</span><span class="course-meta">4.9 / 5.0 · Online</span></li>
+      <li class="course-item"><span class="course-name">Introduction to Sociology</span><span class="course-meta">4.5 / 5.0 · In-person &amp; Online</span></li>
+      <li class="course-item"><span class="course-name">Population</span><span class="course-meta">4.5 / 5.0 · In-person</span></li>
+      <li class="course-item"><span class="course-name">Health, Illness, and Society</span><span class="course-meta">4.6 / 5.0 · In-person</span></li>
+    </ul>
+  </div>
+
+  <div class="institution-block">
+    <h3>University of Maryland, College Park</h3>
+    <div class="years">2012 – 2020</div>
+    <ul class="course-list">
+      <li class="course-item"><span class="course-name">Introduction to Research Methods in Sociology</span><span class="course-meta">4.8 / 5.0 · In-person</span></li>
+      <li class="course-item"><span class="course-name">Contemporary Social Problems</span><span class="course-meta">4.0 / 5.0 · Online</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- OTHER TEACHING -->
+<div class="section-wrap">
+  <p class="section-label">Other Teaching Experience</p>
+
+  <p style="font-size:0.88rem; font-weight:500; color:var(--text); margin-bottom:0.6rem;">Seminar Instructor</p>
+  <ul class="seminar-list">
+    <li class="seminar-item">
+      <div class="sem-title">Introduction to Quantitative Methods using STATA</div>
+      <div class="sem-meta">2022 · Korea University</div>
+    </li>
+    <li class="seminar-item">
+      <div class="sem-title">Introduction to Longitudinal Analysis using STATA</div>
+      <div class="sem-meta">2021 · Korea University</div>
+    </li>
+    <li class="seminar-item">
+      <div class="sem-title">Quantitative Analysis for Thesis Writing with SPSS</div>
+      <div class="sem-meta">2011 · Hanyang Cyber University</div>
+    </li>
+  </ul>
+
+  <p style="font-size:0.88rem; font-weight:500; color:var(--text); margin-top:1.5rem; margin-bottom:0.6rem;">Lab Instructor</p>
+  <ul class="seminar-list">
+    <li class="seminar-item">
+      <div class="sem-title">Intermediate Sociological Statistics</div>
+      <div class="sem-meta">2019 · University of Maryland, College Park</div>
+    </li>
+    <li class="seminar-item">
+      <div class="sem-title">Introduction to Statistics in Sociology</div>
+      <div class="sem-meta">2016–2018 · University of Maryland, College Park</div>
+    </li>
+    <li class="seminar-item">
+      <div class="sem-title">Introduction to Research Methods in Sociology</div>
+      <div class="sem-meta">2012–2014 · University of Maryland, College Park</div>
+    </li>
+  </ul>
+</div>
+
+<!-- COURSES AVAILABLE -->
+<div class="section-wrap">
+  <p class="section-label">Courses Available to Offer</p>
+  <p style="font-size:0.95rem; color:var(--muted); line-height:1.8;">
+    Introduction to (or Intermediate) Data Analysis and Statistics · Sociology of Religion · Sociology of Aging · Sociology of Family · Sociology of Mental Health · Demographic Techniques · Introduction to Sociology of Deviance · Contemporary Social Problems in South Korea
+  </p>
+</div>
+
+<footer>
+  <p>Jaein Lee · Korea University Sejong Campus · poryma@korea.ac.kr</p>
+</footer>
+
+</body>
+</html>

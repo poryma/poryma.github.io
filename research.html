@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research – Jaein Lee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f4f3ee; --text: #1c1c1a; --muted: #6b6b63;
+      --green: #8B0029; --border: #ddddd5; --card-bg: #ffffff;
+    }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 17px; line-height: 1.7; }
+
+    nav {
+      position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--border);
+      z-index: 100; padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 64px;
+    }
+    .nav-name { font-weight: 600; font-size: 1rem; color: var(--text); text-decoration: none; }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.95rem; padding-bottom: 2px; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); border-bottom: 2px solid var(--text); }
+
+    .page-header {
+      max-width: 900px; margin: 0 auto; padding: 4rem 5% 2.5rem;
+    }
+    .page-header h1 {
+      font-family: 'EB Garamond', serif; font-size: 2.8rem; font-weight: 700; line-height: 1.1;
+    }
+    .page-header p { color: var(--muted); font-size: 1rem; margin-top: 0.8rem; max-width: 620px; line-height: 1.75; }
+
+    .section-wrap { max-width: 900px; margin: 0 auto; padding: 2.5rem 5%; border-top: 1px solid var(--border); }
+    .section-label {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem;
+    }
+
+    /* Publication list */
+    .pub-list { list-style: none; }
+    .pub-item { padding: 1.2rem 0; border-bottom: 1px solid var(--border); }
+    .pub-item:last-child { border-bottom: none; }
+    .pub-item .pub-title { font-weight: 500; font-size: 0.97rem; color: var(--text); line-height: 1.5; margin-bottom: 0.3rem; }
+    .pub-item .pub-authors { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+    .pub-item .pub-journal { font-size: 0.88rem; color: var(--muted); margin-top: 0.1rem; }
+    .pub-item .pub-journal em { font-style: italic; }
+    .pub-item a.doi { color: var(--green); text-decoration: none; font-size: 0.83rem; margin-top: 0.3rem; display: inline-block; }
+    .pub-item a.doi:hover { text-decoration: underline; }
+    .tag {
+      display: inline-block; font-size: 0.72rem; padding: 0.15rem 0.5rem;
+      border-radius: 3px; background: #e8e7e1; color: var(--muted);
+      margin-right: 0.3rem; margin-bottom: 0.3rem; letter-spacing: 0.03em;
+    }
+
+    footer { border-top: 1px solid var(--border); padding: 2rem 5%; text-align: center; color: var(--muted); font-size: 0.82rem; max-width: 900px; margin: 0 auto; }
+    details.wip { border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+    details.wip > summary { cursor: pointer; padding: 0.9rem 1.1rem; list-style: none; display:flex; justify-content:space-between; }
+    details.wip > summary::-webkit-details-marker { display: none; }
+    details.wip[open] > summary .chev { transform: rotate(45deg); }
+    details.wip .chev { color: var(--green); transition: transform .2s; }
+    details.wip .pub-list { padding: 0 1.1rem 0.6rem; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-name" href="index.html">Jaein Lee</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="research.html" class="active">Research</a></li>
+    <li><a href="teaching.html">Teaching</a></li>
+    <li><a href="https://poryma.github.io/lab/">Lab</a></li>
+    <li><a href="cv.html">CV</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <h1>Research</h1>
+  <p>My research examines social determinants of health and mortality, with a focus on suicide, mental health, community violence, time use, and environmental justice. I use quantitative and computational methods to study how social environments shape individual and population health outcomes, primarily in South Korea and Latin America. Increasingly, I bring a social welfare and social policy lens to this work, asking how services and prevention programs can reach the people most at risk.</p>
+</div>
+
+<!-- KEY FINDINGS -->
+<div class="section-wrap">
+  <p class="section-label">Key Findings</p>
+  <p style="font-size:0.95rem; color:var(--muted); max-width:720px; margin-bottom:1rem;">A few results from published work, redrawn from the numbers printed in each paper. Full citations with DOIs are below.</p>
+  <div style="display:grid; grid-template-columns:1fr; gap:1.2rem; max-width:660px;">
+    <div><p style="font-weight:600; font-size:0.9rem; margin-bottom:0.2rem;">Violence, suicide, and family life</p><figure class="chart" style="margin:14px 0 4px;background:#fff;border:1px solid #e3dfd6;border-top:3px solid #0e8a6a;padding:18px 18px 12px"><div style="font-size:.98rem;font-weight:600;color:#1d2321;line-height:1.35">When local violence rose, less educated women&#x27;s first unions were more likely to break up</div><div style="font-size:.85rem;color:#4a524f;margin:2px 0 6px">Risk of union dissolution after a recent rise in local homicide</div><svg class="plot-d6a7b5" fill="currentColor" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle" viewBox="0 0 640 190" style="font-family: Inter, system-ui, sans-serif; font-size: 12px; color: rgb(29, 35, 33); background: transparent; overflow: visible;;width:100%;height:auto;max-width:640px;display:block" xmlns="http://www.w3.org/2000/svg"><style>:where(.plot-d6a7b5) {
+  --plot-background: white;
+  display: block;
+  height: auto;
+  height: intrinsic;
+  max-width: 100%;
+}
+:where(.plot-d6a7b5 text),
+:where(.plot-d6a7b5 tspan) {
+  white-space: pre;
+}</style><g aria-label="y-axis tick" aria-hidden="true" fill="none" stroke="currentColor"><path transform="translate(150,55)" d="M0,0L-6,0"></path><path transform="translate(150,121)" d="M0,0L-6,0"></path></g><g aria-label="y-axis tick label" text-anchor="end" transform="translate(-9,0)"><text y="0.32em" transform="translate(150,55)">Less educated women</text><text y="0.32em" transform="translate(150,121)">More educated women</text></g><g aria-label="x-grid" aria-hidden="true" stroke="currentColor" stroke-opacity="0.1"><line x1="150" x2="150" y1="28" y2="148"></line><line x1="271.4883762395328" x2="271.4883762395328" y1="28" y2="148"></line><line x1="357.6857509494351" x2="357.6857509494351" y1="28" y2="148"></line><line x1="479.17412718896776" x2="479.17412718896776" y1="28" y2="148"></line><line x1="565.3715018988701" x2="565.3715018988701" y1="28" y2="148"></line></g><g aria-label="x-axis tick" aria-hidden="true" fill="none" stroke="currentColor"><path transform="translate(150,148)" d="M0,0L0,6"></path><path transform="translate(271.4883762395328,148)" d="M0,0L0,6"></path><path transform="translate(357.6857509494351,148)" d="M0,0L0,6"></path><path transform="translate(479.17412718896776,148)" d="M0,0L0,6"></path><path transform="translate(565.3715018988701,148)" d="M0,0L0,6"></path></g><g aria-label="x-axis tick label" font-variant="tabular-nums" transform="translate(0,9)"><text y="0.71em" transform="translate(150,148)">0.5</text><text y="0.71em" transform="translate(271.4883762395328,148)">0.75</text><text y="0.71em" transform="translate(357.6857509494351,148)">1</text><text y="0.71em" transform="translate(479.17412718896776,148)">1.5</text><text y="0.71em" transform="translate(565.3715018988701,148)">2</text></g><g aria-label="x-axis label" transform="translate(0,36)"><text transform="translate(385,148)">Hazard ratio (log scale). 1 = same risk as where violence did not rise →</text></g><g aria-label="rect" fill="#b0344f" fill-opacity="0.07"><rect x="357.6857509494351" y="28" width="262.3142490505649" height="120"></rect></g><g aria-label="rect" fill="#0e8a6a" fill-opacity="0.07"><rect x="150" y="28" width="207.6857509494351" height="120"></rect></g><g aria-label="text" fill="#b0344f" text-anchor="end" font-size="11" font-weight="700" transform="translate(0,-14)"><text y="0.71em" transform="translate(613.6918258893222,28)">HIGHER RISK →</text></g><g aria-label="text" fill="#0e8a6a" text-anchor="start" font-size="11" font-weight="700" transform="translate(0,-14)"><text y="0.71em" transform="translate(155.93340582797504,28)">← LOWER RISK</text></g><g aria-label="rule" stroke="#1d2321" stroke-width="1.2" stroke-dasharray="4,3"><line x1="357.6857509494351" x2="357.6857509494351" y1="28" y2="148"></line></g><g aria-label="rule" stroke-width="3"><line x1="357.6857509494351" x2="517.732055590115" y1="55" y2="55" stroke="#b0344f"></line><line x1="357.6857509494351" x2="354.67439692886137" y1="121" y2="121" stroke="#9c968a"></line></g><g aria-label="dot" stroke="white" stroke-width="2"><circle cx="517.732055590115" cy="55" r="8" fill="#b0344f"><title>Less educated women: hazard ratio 1.706</title></circle><circle cx="354.67439692886137" cy="121" r="8" fill="#9c968a"><title>More educated women: hazard ratio 0.99</title></circle></g><g aria-label="text" fill="#1d2321" text-anchor="end" font-size="12.5" font-weight="700" transform="translate(10,-18)"><text y="0.32em" transform="translate(517.732055590115,55)">1.71  (+71% risk, p &lt; .001)</text></g><g aria-label="text" fill="#4a524f" text-anchor="start" font-size="12" font-weight="600" transform="translate(4,-18)"><text y="0.32em" transform="translate(354.67439692886137,121)">0.99  (no clear change, n.s.)</text></g></svg><figcaption style="font-size:.78rem;color:#4a524f;margin-top:8px;line-height:1.5">Hazard ratios from event-history models, Mexico; shown on a log scale. Drawn with Observable Plot. <span style="opacity:.85">Source: Caudillo &amp; Lee, <em>Social Forces</em> 2023, Table 3. Redrawn from the published numbers.</span></figcaption></figure></div>
+    <div><p style="font-weight:600; font-size:0.9rem; margin-bottom:0.2rem;">Youth suicide and mental health</p><figure class="chart" style="margin:14px 0 4px;background:#fff;border:1px solid #e3dfd6;border-top:3px solid #0e8a6a;padding:18px 18px 12px"><div style="font-size:.98rem;font-weight:600;color:#1d2321;line-height:1.35">About 4 in 10 Korean adolescent girls reported a suicidal impulse, twice the rate of boys</div><div style="font-size:.85rem;color:#4a524f;margin:2px 0 6px">Korean Children and Youth Well-Being Index Survey, 2018</div><svg class="plot-d6a7b5" fill="currentColor" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle" viewBox="0 0 640 170" style="font-family: Inter, system-ui, sans-serif; font-size: 12px; color: rgb(29, 35, 33); background: transparent; overflow: visible;;width:100%;height:auto;max-width:640px;display:block" xmlns="http://www.w3.org/2000/svg"><style>:where(.plot-d6a7b5) {
+  --plot-background: white;
+  display: block;
+  height: auto;
+  height: intrinsic;
+  max-width: 100%;
+}
+:where(.plot-d6a7b5 text),
+:where(.plot-d6a7b5 tspan) {
+  white-space: pre;
+}</style><g aria-label="y-axis tick" aria-hidden="true" fill="none" stroke="currentColor" transform="translate(0,19)"><path transform="translate(60,33)" d="M0,0L-6,0"></path><path transform="translate(60,84)" d="M0,0L-6,0"></path></g><g aria-label="y-axis tick label" text-anchor="end" transform="translate(-9,19)"><text y="0.32em" transform="translate(60,33)">Girls</text><text y="0.32em" transform="translate(60,84)">Boys</text></g><g aria-label="x-axis tick" aria-hidden="true" fill="none" stroke="currentColor"><path transform="translate(60,136)" d="M0,0L0,6"></path><path transform="translate(185,136)" d="M0,0L0,6"></path><path transform="translate(310,136)" d="M0,0L0,6"></path><path transform="translate(435,136)" d="M0,0L0,6"></path><path transform="translate(560,136)" d="M0,0L0,6"></path></g><g aria-label="x-axis tick label" font-variant="tabular-nums" transform="translate(0,9)"><text y="0.71em" transform="translate(60,136)">0%</text><text y="0.71em" transform="translate(185,136)">25%</text><text y="0.71em" transform="translate(310,136)">50%</text><text y="0.71em" transform="translate(435,136)">75%</text><text y="0.71em" transform="translate(560,136)">100%</text></g><g aria-label="x-axis label" transform="translate(0,30)"><text transform="translate(310,136)">% of students (each square = 1%) →</text></g><g aria-label="waffle" fill="#ece8df"><pattern width="25" height="7.6" patternUnits="userSpaceOnUse" id="plot-pattern-1-0"><rect x="0.75" y="0.75" width="23.5" height="6.1"></rect></pattern><pattern width="25" height="7.6" patternUnits="userSpaceOnUse" id="plot-pattern-1-1"><rect x="0.75" y="0.75" width="23.5" height="6.1"></rect></pattern><path transform="translate(60,33)" d="M0,0L0,0L0,0L0,0L0,0L0,38L500,38L500,0L500,0L500,0Z" fill="url(#plot-pattern-1-0)"></path><path transform="translate(60,84)" d="M0,0L0,0L0,0L0,0L0,0L0,38L500,38L500,0L500,0L500,0Z" fill="url(#plot-pattern-1-1)"></path></g><g aria-label="waffle"><pattern width="25" height="7.6" patternUnits="userSpaceOnUse" id="plot-pattern-2-0"><rect x="0.75" y="0.75" width="23.5" height="6.1" fill="#b0344f"></rect></pattern><pattern width="25" height="7.6" patternUnits="userSpaceOnUse" id="plot-pattern-2-1"><rect x="0.75" y="0.75" width="23.5" height="6.1" fill="#c08a1e"></rect></pattern><path transform="translate(60,33)" d="M0,0L0,0L0,0L0,0L0,0L0,38L175,38L175,22.799999999999997L175,22.799999999999997L175,22.799999999999997L200,22.799999999999997L200,0Z" fill="url(#plot-pattern-2-0)"><title>Girls: 37.7%</title></path><path transform="translate(60,84)" d="M0,0L0,0L0,0L0,0L0,0L0,38L75,38L75,30.4L75,30.4L75,30.4L100,30.4L100,0Z" fill="url(#plot-pattern-2-1)"><title>Boys: 18.5%</title></path></g><g aria-label="text" text-anchor="start" font-size="20" font-weight="700" transform="translate(10,19)"><text y="0.32em" transform="translate(560,33)" fill="#b0344f">37.7%</text><text y="0.32em" transform="translate(560,84)" fill="#c08a1e">18.5%</text></g></svg><figcaption style="font-size:.78rem;color:#4a524f;margin-top:8px;line-height:1.5">Share who had ever thought about suicide on impulse; survey-weighted, 1,388 girls and 1,602 boys. Drawn with Observable Plot. <span style="opacity:.85">Source: Bae &amp; Lee, <em>PLoS ONE</em> 2023, Table 1. Redrawn from the published numbers.</span></figcaption></figure></div>
+    <div><p style="font-weight:600; font-size:0.9rem; margin-bottom:0.2rem;">Trust, values, and social attitudes</p><figure class="chart" style="margin:14px 0 4px;background:#fff;border:1px solid #e3dfd6;border-top:3px solid #0e8a6a;padding:18px 18px 12px"><div style="font-size:.98rem;font-weight:600;color:#1d2321;line-height:1.35">The share of Koreans who say homosexuality is “never justifiable” fell by almost two thirds</div><div style="font-size:.85rem;color:#4a524f;margin:2px 0 6px">World Values Survey, South Korea</div><svg class="plot-d6a7b5" fill="currentColor" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle" viewBox="0 0 640 220" style="font-family: Inter, system-ui, sans-serif; font-size: 12px; color: rgb(29, 35, 33); background: transparent; overflow: visible;;width:100%;height:auto;max-width:640px;display:block" xmlns="http://www.w3.org/2000/svg"><style>:where(.plot-d6a7b5) {
+  --plot-background: white;
+  display: block;
+  height: auto;
+  height: intrinsic;
+  max-width: 100%;
+}
+:where(.plot-d6a7b5 text),
+:where(.plot-d6a7b5 tspan) {
+  white-space: pre;
+}</style><g aria-label="y-grid" aria-hidden="true" stroke="currentColor" stroke-opacity="0.1"><line x1="90" x2="550" y1="186" y2="186"></line><line x1="90" x2="550" y1="145.5" y2="145.5"></line><line x1="90" x2="550" y1="105" y2="105"></line><line x1="90" x2="550" y1="64.5" y2="64.5"></line><line x1="90" x2="550" y1="24" y2="24"></line></g><g aria-label="y-axis tick" aria-hidden="true" fill="none" stroke="currentColor"><path transform="translate(90,186)" d="M0,0L-6,0"></path><path transform="translate(90,145.5)" d="M0,0L-6,0"></path><path transform="translate(90,105)" d="M0,0L-6,0"></path><path transform="translate(90,64.5)" d="M0,0L-6,0"></path><path transform="translate(90,24)" d="M0,0L-6,0"></path></g><g aria-label="y-axis tick label" text-anchor="end" font-variant="tabular-nums" transform="translate(-9,0)"><text y="0.32em" transform="translate(90,186)">0%</text><text y="0.32em" transform="translate(90,145.5)">20%</text><text y="0.32em" transform="translate(90,105)">40%</text><text y="0.32em" transform="translate(90,64.5)">60%</text><text y="0.32em" transform="translate(90,24)">80%</text></g><g aria-label="y-axis label" text-anchor="start" transform="translate(-87,-21)"><text y="0.71em" transform="translate(90,24)">% of adults →</text></g><g aria-label="x-axis tick" aria-hidden="true" fill="none" stroke="currentColor"><path transform="translate(185,186)" d="M0,0L0,6"></path><path transform="translate(455,186)" d="M0,0L0,6"></path></g><g aria-label="x-axis tick label" transform="translate(0,9)"><text y="0.71em" transform="translate(185,186)">1990s (1995–98)</text><text y="0.71em" transform="translate(455,186)">Latest (2017–19)</text></g><g aria-label="line" fill="none" stroke="#0e8a6a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M185,50.325L455,137.4"></path></g><g aria-label="dot" stroke="white" stroke-width="2"><circle cx="185" cy="50.324999999999996" r="9" fill="#c08a1e"><title>1990s (1995–98): 67%</title></circle><circle cx="455" cy="137.39999999999998" r="9" fill="#0e8a6a"><title>Latest (2017–19): 24%</title></circle></g><g aria-label="text" fill="#c08a1e" text-anchor="end" font-size="28" font-weight="700" transform="translate(-18,0)"><text y="0.32em" transform="translate(185,50.324999999999996)">67%</text></g><g aria-label="text" fill="#0e8a6a" text-anchor="start" font-size="28" font-weight="700" transform="translate(18,0)"><text y="0.32em" transform="translate(455,137.39999999999998)">24%</text></g><g aria-label="text" fill="#0e8a6a" text-anchor="start" font-size="13" font-weight="700" transform="translate(40,-20)"><text y="0.32em" transform="translate(320,105)">−43 percentage points</text></g></svg><figcaption style="font-size:.78rem;color:#4a524f;margin-top:8px;line-height:1.5">Share of adults. Drawn with Observable Plot. <span style="opacity:.85">Source: Lin &amp; Lee, <em>Social Science Research</em> 2024, p. 2. Redrawn from the published numbers.</span></figcaption></figure></div>
+    <div><p style="font-weight:600; font-size:0.9rem; margin-bottom:0.2rem;">Work, family, and health</p><figure class="chart" style="margin:14px 0 4px;background:#fff;border:1px solid #e3dfd6;border-top:3px solid #0e8a6a;padding:18px 18px 12px"><div style="font-size:.98rem;font-weight:600;color:#1d2321;line-height:1.35">Births conceived when partners disagreed were most common among Black women</div><div style="font-size:.85rem;color:#4a524f;margin:2px 0 6px">National Survey of Family Growth, 2011–2019</div><svg class="plot-d6a7b5" fill="currentColor" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle" viewBox="0 0 640 210" style="font-family: Inter, system-ui, sans-serif; font-size: 12px; color: rgb(29, 35, 33); background: transparent; overflow: visible;;width:100%;height:auto;max-width:640px;display:block" xmlns="http://www.w3.org/2000/svg"><style>:where(.plot-d6a7b5) {
+  --plot-background: white;
+  display: block;
+  height: auto;
+  height: intrinsic;
+  max-width: 100%;
+}
+:where(.plot-d6a7b5 text),
+:where(.plot-d6a7b5 tspan) {
+  white-space: pre;
+}</style><g aria-label="y-axis tick" aria-hidden="true" fill="none" stroke="currentColor" transform="translate(0,13)"><path transform="translate(80,43)" d="M0,0L-6,0"></path><path transform="translate(80,76)" d="M0,0L-6,0"></path><path transform="translate(80,109)" d="M0,0L-6,0"></path><path transform="translate(80,142)" d="M0,0L-6,0"></path></g><g aria-label="y-axis tick label" text-anchor="end" transform="translate(-9,13)"><text y="0.32em" transform="translate(80,43)">White</text><text y="0.32em" transform="translate(80,76)">Hispanic</text><text y="0.32em" transform="translate(80,109)">Black</text><text y="0.32em" transform="translate(80,142)">All births</text></g><g aria-label="x-axis tick" aria-hidden="true" fill="none" stroke="currentColor"><path transform="translate(80,176)" d="M0,0L0,6"></path><path transform="translate(217.5,176)" d="M0,0L0,6"></path><path transform="translate(355,176)" d="M0,0L0,6"></path><path transform="translate(492.5,176)" d="M0,0L0,6"></path><path transform="translate(630,176)" d="M0,0L0,6"></path></g><g aria-label="x-axis tick label" font-variant="tabular-nums" transform="translate(0,9)"><text y="0.71em" transform="translate(80,176)">0%</text><text y="0.71em" transform="translate(217.5,176)">25%</text><text y="0.71em" transform="translate(355,176)">50%</text><text y="0.71em" transform="translate(492.5,176)">75%</text><text y="0.71em" transform="translate(630,176)">100%</text></g><g aria-label="x-axis label" text-anchor="end" transform="translate(7,31)"><text transform="translate(630,176)">% of live births →</text></g><g aria-label="bar"><rect x="81" width="336.25" y="44" height="24" rx="3" fill="#0e8a6a"><title>White: Intended by both 61.5%</title></rect><rect x="419.25" width="92.04999999999995" y="44" height="24" rx="3" fill="#c08a1e"><title>White: Unintended by both 17.1%</title></rect><rect x="513.3" width="115.70000000000005" y="44" height="24" rx="3" fill="#b0344f"><title>White: Partners disagreed 21.4%</title></rect><rect x="81" width="288.95000000000005" y="77" height="24" rx="3" fill="#0e8a6a"><title>Hispanic: Intended by both 52.9%</title></rect><rect x="371.95000000000005" width="98.64999999999998" y="77" height="24" rx="3" fill="#c08a1e"><title>Hispanic: Unintended by both 18.3%</title></rect><rect x="472.6" width="155.85000000000014" y="77" height="24" rx="3" fill="#b0344f"><title>Hispanic: Partners disagreed 28.7%</title></rect><rect x="81" width="203.7" y="110" height="24" rx="3" fill="#0e8a6a"><title>Black: Intended by both 37.4%</title></rect><rect x="286.7" width="133.3" y="110" height="24" rx="3" fill="#c08a1e"><title>Black: Unintended by both 24.6%</title></rect><rect x="422" width="207" y="110" height="24" rx="3" fill="#b0344f"><title>Black: Partners disagreed 38%</title></rect><rect x="81" width="301.05000000000007" y="143" height="24" rx="3" fill="#0e8a6a"><title>All births: Intended by both 55.1%</title></rect><rect x="384.05000000000007" width="100.84999999999991" y="143" height="24" rx="3" fill="#c08a1e"><title>All births: Unintended by both 18.7%</title></rect><rect x="486.9" width="142.10000000000002" y="143" height="24" rx="3" fill="#b0344f"><title>All births: Partners disagreed 26.2%</title></rect></g><g aria-label="text" fill="white" font-weight="700" transform="translate(0,13)"><text y="0.32em" transform="translate(249.125,43)">62%</text><text y="0.32em" transform="translate(465.275,43)">17%</text><text y="0.32em" transform="translate(571.15,43)">21%</text><text y="0.32em" transform="translate(225.47500000000002,76)">53%</text><text y="0.32em" transform="translate(421.275,76)">18%</text><text y="0.32em" transform="translate(550.5250000000001,76)">29%</text><text y="0.32em" transform="translate(182.85,109)">37%</text><text y="0.32em" transform="translate(353.35,109)">25%</text><text y="0.32em" transform="translate(525.5,109)">38%</text><text y="0.32em" transform="translate(231.52500000000003,142)">55%</text><text y="0.32em" transform="translate(434.475,142)">19%</text><text y="0.32em" transform="translate(557.95,142)">26%</text></g><g aria-label="dot" transform="translate(0,-22)"><path transform="translate(80,34)" d="M-5.317,-5.317h10.635v10.635h-10.635Z" fill="#0e8a6a"></path><path transform="translate(217.5,34)" d="M-5.317,-5.317h10.635v10.635h-10.635Z" fill="#c08a1e"></path><path transform="translate(382.5,34)" d="M-5.317,-5.317h10.635v10.635h-10.635Z" fill="#b0344f"></path></g><g aria-label="text" fill="#1d2321" text-anchor="start" transform="translate(10,-22)"><text y="0.71em" transform="translate(80,34)">Intended by both</text><text y="0.71em" transform="translate(217.5,34)">Unintended by both</text><text y="0.71em" transform="translate(382.5,34)">Partners disagreed</text></g></svg><figcaption style="font-size:.78rem;color:#4a524f;margin-top:8px;line-height:1.5">Share of U.S. live births by partners' pregnancy intentions (descriptive). Drawn with Observable Plot. <span style="opacity:.85">Source: Caudillo, Kim, Lee &amp; Liu, <em>Population Research and Policy Review</em> 2024, Table 1. Redrawn from the published numbers.</span></figcaption></figure></div>
+  </div>
+</div>
+
+<!-- PUBLISHED -->
+<div class="section-wrap">
+  <p class="section-label">Published in Peer-Reviewed Journals</p>
+  <ul class="pub-list">
+
+    <li class="pub-item">
+      <div class="pub-title">Does Exposure to Community Violence Predict Higher Suicide Rates? The Case of Mexico</div>
+      <div class="pub-authors">Caudillo, Mónica L. and <strong>Jaein Lee</strong>.</div>
+      <div class="pub-journal"><em>Population and Development Review</em>, 2026. Featured in <a href="https://www.pnas.org/post/journal-club/mexico-spikes-gang-violence-lead-rising-self-harm" target="_blank"><em>PNAS</em> Journal Club</a>, September 4, 2026.</div>
+      <a class="doi" href="https://doi.org/10.1111/padr.70080" target="_blank">↗ https://doi.org/10.1111/padr.70080</a>
+      <div class="kf" style="font-size:0.88rem; color:var(--muted); margin-top:0.3rem;"><strong style="color:var(--green); font-weight:600;">Key finding:</strong> Local homicide spikes were followed by a short-lived rise in suicide, strongest in the same month and driven mainly by men (municipal death records, 2000–2019).</div>
+    </li>
+
+    <li class="pub-item">
+      <div class="pub-title">Racial-Ethnic Disparities in Dyadic Pregnancy Intentions Preceding Births in the United States</div>
+      <div class="pub-authors">Caudillo, Mónica L., Seungwan Kim**, <strong>Jaein Lee</strong>, and Jingwen Liu**.</div>
+      <div class="pub-journal"><em>Population Research and Policy Review</em>, 43(2), 2024.</div>
+      <a class="doi" href="https://doi.org/10.1007/s11113-024-09860-z" target="_blank">↗ https://doi.org/10.1007/s11113-024-09860-z</a>
+      <div class="kf" style="font-size:0.88rem; color:var(--muted); margin-top:0.3rem;"><strong style="color:var(--green); font-weight:600;">Key finding:</strong> About a quarter of U.S. births (26%) were conceived when partners disagreed about the pregnancy, with large racial-ethnic differences.</div>
+    </li>
+
+    <li class="pub-item">
+      <div class="pub-title">Changing Attitudes Toward Homosexuality in South Korea, 1996–2018</div>
+      <div class="pub-authors">Lin, Zhiyong and <strong>Jaein Lee</strong>.*</div>
+      <div class="pub-journal"><em>Social Science Research</em>, 118, 2024.</div>
+      <a class="doi" href="https://doi.org/10.1016/j.ssresearch.2023.102972" target="_blank">↗ https://doi.org/10.1016/j.ssresearch.2023.102972</a>
+      <div class="kf" style="font-size:0.88rem; color:var(--muted); margin-top:0.3rem;"><strong style="color:var(--green); font-weight:600;">Key finding:</strong> The share of Koreans saying homosexuality is never justifiable fell from 67% in the 1990s to 24% in the latest wave; among young adults, women were more accepting than men.</div>
+    </li>
+
+    <li class="pub-item">
+      <div class="pub-title">Why is the Korean Girls' Suicidal Ideation Rate Higher than the Boys' Rate? The Role of Gender Heterogeneity in Peer Groups</div>
+      <div class="pub-authors">Bae, Youngjoon and <strong>Jaein Lee</strong>.</div>
+      <div class="pub-journal"><em>PLoS ONE</em>, 18(9), 2023.</div>
+      <a class="doi" href="https://doi.org/10.1371/journal.pone.0290072" target="_blank">↗ https://doi.org/10.1371/journal.pone.0290072</a>
+      <div class="kf" style="font-size:0.88rem; color:var(--muted); margin-top:0.3rem;"><strong style="color:var(--green); font-weight:600;">Key finding:</strong> Girls were about twice as likely as boys to report suicidal impulses (37.7% vs. 18.5%), and having different-gender friends was linked to higher risk, mainly for girls.</div>
+    </li>
+
+    <li class="pub-item">
+      <div class="pub-title">Compliance, Procrastination and Refusal: American COVID-19 Vaccination Trust and Value Orientation</div>
+      <div class="pub-authors">Tzeng, Rueyling, Fang-Yi Huang, and <strong>Jaein Lee</strong>.*</div>
+      <div class="pub-journal"><em>Vaccine</em>, 41(34), 4950–4957, 2023.</div>
+      <a class="doi" href="https://doi.org/10.1016/j.vaccine.2023.06.060" target="_blank">↗ https://doi.org/10.1016/j.vaccine.2023.06.060</a>
+      <div class="kf" style="font-size:0.88rem; color:var(--muted); margin-top:0.3rem;"><strong style="color:var(--green); font-weight:600;">Key finding:</strong> Low trust in vaccine effectiveness and seeing vaccination as a personal choice were the strongest predictors of delaying or refusing COVID-19 vaccination, more than politics or health risk.</div>
+    </li>
+
+    <li class="pub-item">
+      <div class="pub-title">Community Violence and the Stability of Marriages and Cohabitations in Mexico</div>
+      <div class="pub-authors">Caudillo, Mónica L. and <strong>Jaein Lee</strong>.</div>
+      <div class="pub-journal"><em>Social Forces</em>, 102(1), 287–309, 2023.</div>
+      <a class="doi" href="https://doi.org/10.1093/sf/soac140" target="_blank">↗ https://doi.org/10.1093/sf/soac140</a>
+      <div class="kf" style="font-size:0.88rem; color:var(--muted); margin-top:0.3rem;"><strong style="color:var(--green); font-weight:600;">Key finding:</strong> For less educated women, a recent rise in local violence was associated with a 71% higher risk that their first union dissolved; no clear link for more educated women.</div>
+    </li>
+
+    <li class="pub-item">
+      <div class="pub-title">Local Violence and Transitions to Marriage and Cohabitation in Mexico</div>
+      <div class="pub-authors">Caudillo, Mónica L. and <strong>Jaein Lee</strong>.</div>
+      <div class="pub-journal"><em>Journal of Marriage and Family</em>, 85(2), 345–369, 2023.</div>
+      <a class="doi" href="http://doi.org/10.1111/jomf.12890" target="_blank">↗ http://doi.org/10.1111/jomf.12890</a>
+      <div class="kf" style="font-size:0.88rem; color:var(--muted); margin-top:0.3rem;"><strong style="color:var(--green); font-weight:600;">Key finding:</strong> For less educated women, a recent rise in local violence was associated with about 28% lower chances of entering marriage as a first union.</div>
+    </li>
+
+    <li class="pub-item">
+      <div class="pub-title">Work Environment and Workers' Smoking: The Impact of Affect and Social Support Among Korean Workers</div>
+      <div class="pub-authors">Gu, Gihwan, <strong>Jaein Lee</strong>, and Myoung-Jin Lee.</div>
+      <div class="pub-journal"><em>Journal of Asian Sociology</em>, 50(2), 273–298, 2021.</div>
+      <a class="doi" href="http://doi.org/10.21588/dns.2021.50.2.001" target="_blank">↗ http://doi.org/10.21588/dns.2021.50.2.001</a>
+      <div class="kf" style="font-size:0.88rem; color:var(--muted); margin-top:0.3rem;"><strong style="color:var(--green); font-weight:600;">Key finding:</strong> Less job autonomy and less flexible working hours were associated with smoking, partly through negative emotions; social support was associated with less smoking.</div>
+    </li>
+
+    <li class="pub-item">
+      <div class="pub-title">An Exploratory Approach to Changes in Jobs for Female Workers: A Focus on Data on Job Change from the Korean Longitudinal Survey of Women and Families</div>
+      <div class="pub-authors">Lee, Myoung-Jin, So-Young Ahn and <strong>Jaein Lee</strong>.</div>
+      <div class="pub-journal"><em>Gender Studies and Policy Review</em>, 5, 28–43, 2012.</div>
+    </li>
+
+    <li class="pub-item">
+      <div class="pub-title">The Change of Government Policy toward PC Bang in the Expansion of the Internet in Korea</div>
+      <div class="pub-authors">Kim, Ryoung-Hee, So-Young Ahn, <strong>Jaein Lee</strong>, and Myoung-Jin Lee.</div>
+      <div class="pub-journal"><em>The Information and Society</em>, 18, 1–25, 2010. [in Korean]</div>
+    </li>
+  </ul>
+</div>
+
+<!-- BRIEFS -->
+<div class="section-wrap">
+  <p class="section-label">Policy and Statistical Briefs</p>
+  <ul class="pub-list">
+    <li class="pub-item">
+      <div class="pub-title">What Is Associated with Anxiety among Visa Overstayers? [체류기간 초과자의 불안은 무엇과 연관되는가?]</div>
+      <div class="pub-authors"><strong>Lee, Jaein</strong>.</div>
+      <div class="pub-journal"><em>MRTC Brief: Statistical</em>, No. 2026-08. Migration Research and Training Centre, 2026. [in Korean]</div>
+      <a class="doi" href="https://www.mrtc.re.kr/data/04.php?admin_mode=read&amp;no=1078" target="_blank">↗ Read</a>
+    </li>
+  </ul>
+</div>
+
+<!-- IN PROGRESS -->
+<div class="section-wrap">
+  <p class="section-label">Work in Progress</p>
+  <details class="wip"><summary><span><strong style="font-weight:500">Manuscripts in progress</strong> <span style="color:var(--muted);font-size:0.85rem">· 11 papers · click to expand</span></span><span class="chev">+</span></summary>
+  <ul class="pub-list">
+    <li class="pub-item">
+      <div class="pub-title">Suicidal Thoughts in South Korea: Exploration of Backgrounds of Increasing Trends in Suicidal Thoughts of Elderly Groups</div>
+      <div class="pub-authors"><strong>Lee, Jaein</strong> and Eunha Hwang**.</div>
+    </li>
+    <li class="pub-item">
+      <div class="pub-title">Religion, Religiosity, and Acceptance of Suicide in South Korea</div>
+      <div class="pub-authors"><strong>Lee, Jaein</strong> and Zhiyong Lin.</div>
+    </li>
+    <li class="pub-item">
+      <div class="pub-title">Korean Women's Work and Family Trajectories and Mental Health Outcomes</div>
+      <div class="pub-authors">Park, Jiae and <strong>Jaein Lee</strong>.*</div>
+    </li>
+  
+    <li class="pub-item">
+      <div class="pub-title">Time Use Patterns of Korean Older Adults – Social Isolation and Leisure Time</div>
+      <div class="pub-authors"><strong>Lee, Jaein</strong>.</div>
+    </li>
+    <li class="pub-item">
+      <div class="pub-title">Can Leisure Activities Mitigate the Risks of Mental Health Disorders of Korean Older Adults?</div>
+      <div class="pub-authors"><strong>Lee, Jaein</strong> and Sujung Lee**.</div>
+    </li>
+    <li class="pub-item">
+      <div class="pub-title">Environmental Hazard and Unequal Distribution of Negative Outcomes in the United States</div>
+      <div class="pub-authors"><strong>Lee, Jaein</strong>, Kyeungeun Song, and Jungbin Mok.</div>
+    </li>
+    <li class="pub-item">
+      <div class="pub-title">Spatial Distribution of the Unequal Risk of Suicide in South Korea: County Differentials of Age, Gender-Specific Suicide Rate in 2005 and 2010</div>
+      <div class="pub-authors"><strong>Lee, Jaein</strong> and Philip N. Cohen.</div>
+    </li>
+    <li class="pub-item">
+      <div class="pub-title">Solitary Deaths in South Korea: Exploring Individual and Contextual Patterns</div>
+      <div class="pub-authors"><strong>Lee, Jaein</strong>, Hyeyoung Woo, Philip N. Cohen, and Myoung-Jin Lee.</div>
+    </li>
+    <li class="pub-item">
+      <div class="pub-title">Revisiting Attitudes Toward the Death Penalty: Focusing on the Impact of Trust</div>
+      <div class="pub-authors"><strong>Lee, Jaein</strong> and Selye Lee.</div>
+    </li>
+    <li class="pub-item">
+      <div class="pub-title">Trajectories of Suicidal Ideation of Multicultural Adolescents in South Korea</div>
+      <div class="pub-authors"><strong>Lee, Jaein</strong>, Chang-won Lee, and Dasom Lee**.</div>
+    </li>
+    <li class="pub-item">
+      <div class="pub-title">Demand Without Supply: Egalitarian Family Ideals, the Unequal Division of Labor, and the Marriage Gateway to Lowest-Low Fertility in South Korea</div>
+      <div class="pub-authors"><strong>Lee, Jaein</strong> and Jeonghwa Lee**.</div>
+    </li>
+  </ul></details>
+  <p style="font-size:0.82rem; color:var(--muted); margin-top:1.2rem;">* Indicates corresponding author. ** Indicates coauthor was a student when the project started.</p>
+  <p style="font-size:0.92rem; margin-top:1rem;">For current lab projects and the data we use, see the <a class="doi" href="https://poryma.github.io/lab/research.html">Life, Death &amp; Inequality Lab</a>.</p>
+</div>
+
+<!-- TALKS -->
+<div class="section-wrap" id="talks">
+  <p class="section-label">Recent Conference Presentations</p>
+  <ul class="pub-list">
+    <li class="pub-item">
+      <div class="pub-title">Anxiety under Deportability: Deportation and Employment Anxiety among Visa Overstayers Leaving South Korea</div>
+      <div class="pub-authors"><strong>Lee, Jaein</strong> and Chang Won Lee.</div>
+      <div class="pub-journal">Korean Sociological Association Conference (후기사회학대회), Ewha Womans University, Seoul, December 2026.</div>
+    </li>
+    <li class="pub-item">
+      <div class="pub-title">Where Have Young Korean Women and Men Grown Apart?: Based on KGSS 2003–2025</div>
+      <div class="pub-authors"><strong>Lee, Jaein</strong>.</div>
+      <div class="pub-journal">Korean Sociological Association Conference (후기사회학대회), Ewha Womans University, Seoul, December 2026.</div>
+    </li>
+    <li class="pub-item">
+      <div class="pub-title">Demand Without Supply: Egalitarian Family Ideals, the Unequal Division of Labor, and the Marriage Gateway to Lowest-Low Fertility in South Korea</div>
+      <div class="pub-authors"><strong>Lee, Jaein</strong> and Jeonghwa Lee**.</div>
+      <div class="pub-journal">Population Association of Korea Conference (후기학술대회), Seoul National University, Seoul, December 2026.</div>
+    </li>
+    <li class="pub-item">
+      <div class="pub-title">Not Because of You, But Because of Place: Interpersonal versus Territorial Stigma in Public Housing Opposition in South Korea</div>
+      <div class="pub-authors"><strong>Lee, Jaein</strong> and Seongkyung Cho.</div>
+      <div class="pub-journal">Population Association of Korea Conference (후기학술대회), Seoul National University, Seoul, December 2026.</div>
+    </li>
+    <li class="pub-item">
+      <div class="pub-title">Transnational Feminist Perspectives on Politics and Everyday Life (Special Session 8)</div>
+      <div class="pub-authors">Session chair and discussant.</div>
+      <div class="pub-journal">Korean Sociological Association Conference (후기사회학대회), Ewha Womans University, Seoul, December 2026.</div>
+    </li>
+  </ul>
+</div>
+
+<!-- MEDIA -->
+<div class="section-wrap">
+  <p class="section-label">Media Coverage &amp; Commentary</p>
+  <ul class="pub-list">
+    <li class="pub-item">
+      <div class="pub-title">"In Mexico, Spikes in Gang Violence Lead to Rising Self-Harm"</div>
+      <div class="pub-journal"><em>PNAS</em> Journal Club, September 4, 2026. Coverage of Caudillo and Lee (2026).</div>
+      <a class="doi" href="https://www.pnas.org/post/journal-club/mexico-spikes-gang-violence-lead-rising-self-harm" target="_blank">↗ Read</a>
+    </li>
+    <li class="pub-item">
+      <div class="pub-title">Why are South Koreans in their 20s and 30s angry about the ballot paper incident?</div>
+      <div class="pub-journal"><em>BBC News Korea</em>, June 12, 2026. Interview on youth political participation and procedural fairness. [in Korean]</div>
+      <a class="doi" href="https://www.bbc.com/korean/articles/cr5j6nm990mo" target="_blank">↗ Read</a>
+    </li>
+    <li class="pub-item">
+      <div class="pub-title">K-Beauty began by word of mouth: what explains its success in the global market?</div>
+      <div class="pub-journal"><em>BBC News Korea</em>, January 5, 2026. Interview on appearance norms as a social resource. [in Korean]</div>
+      <a class="doi" href="https://www.bbc.com/korean/articles/cp87xpn5583o" target="_blank">↗ Read</a>
+    </li>
+    <li class="pub-item">
+      <div class="pub-title"><em>Global Insight</em> (KTV), invited panelist</div>
+      <div class="pub-journal">December 18, 2025. Free-childbirth policies in Japan and China, global fertility decline, and Korea's shift toward care infrastructure. [in Korean]</div>
+      <a class="doi" href="https://youtu.be/YRl6XtdJFQE" target="_blank">↗ Watch</a>
+    </li>
+    <li class="pub-item">
+      <div class="pub-title">Why has "Young Forty" become a target of ridicule in South Korea?</div>
+      <div class="pub-journal"><em>BBC News Korea</em>, December 21, 2025. Interview on generational conflict and political polarization. [in Korean]</div>
+      <a class="doi" href="https://www.bbc.com/korean/articles/c1dz6zzk37qo" target="_blank">↗ Read</a>
+    </li>
+    <li class="pub-item">
+      <div class="pub-title">Why did the presidential candidates rush to comedy shows?</div>
+      <div class="pub-journal"><em>BBC News Korea</em>, May 26, 2025. Interview on political satire and democratization. [in Korean]</div>
+      <a class="doi" href="https://www.bbc.com/korean/articles/c20nz16p6xpo" target="_blank">↗ Read</a>
+    </li>
+  </ul>
+</div>
+
+<footer>
+  <p>Jaein Lee · Korea University Sejong Campus · poryma@korea.ac.kr</p>
+</footer>
+
+</body>
+</html>
