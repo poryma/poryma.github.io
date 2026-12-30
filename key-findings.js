@@ -2,7 +2,7 @@
    (tables), except the Social Science Research series, read from Figs. 1 and 2. */
 (function () {
   'use strict';
-  var G = '#0e8a6a', O = '#c2571a', INK = '#1d2321', MUT = '#4a524f', GRID = '#e6e3db', OFF = '#d5d2c8';
+  var G = '#8b0029', O = '#b8860b', INK = '#1d2321', MUT = '#4a524f', GRID = '#e6e3db', OFF = '#d5d2c8';
   var NS = 'http://www.w3.org/2000/svg';
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -202,7 +202,7 @@
   /* ---------- 4. attitudes, five survey waves ---------- */
   var AGE = [['18–29', [50, 29, 23, 20, 17]], ['30–39', [67, 52, 35, 27, 19]], ['40–49', [73, 63, 55, 40, 28]], ['50–59', [83, 65, 60, 47, 25]], ['60 and over', [92, 79, 63, 57, 30]]];
   var CTY = [['China', [88, 92, 78, 59, 67]], ['South Korea', [67, 53, 45, 37, 24]], ['Taiwan', [65, null, 40, 27, 29]], ['Japan', [42, 30, 24, 21, 10]]];
-  var RAMP = ['#6fc3aa', '#3fa68a', '#0e8a6a', '#0a6650', '#06402f'];
+  var RAMP = ['#e39aa8', '#cf6078', '#b02a4c', '#8b0029', '#4d0017'];
   function attitudes(host) {
     var pos = 4, playing = false, btn, rng, out, YR = ['1996', '2001', '2005', '2010', '2018'], WV = ['1995–98', '2000–01', '2005–07', '2010–13', '2017–19'];
     var c = card(host, {
